@@ -7,18 +7,23 @@
 #'
 #'
 #' @param key.name character vector of key name
+#' @param overwrite flag to overwrite wrong or old key while keeping the project
+#' name. Default is "FALSE".
 #' @param ... passed to \link[keyring]{key_set}
 #'
 #' @return character vector
 #' @importFrom keyring key_list key_get key_set
 #' @export
-get_api_key <- function(key.name, ...) {
-  if (key.name %in% keyring::key_list()$service) {
-    keyring::key_get(service = key.name)
-  } else {
+get_api_key <- function(key.name, overwrite = FALSE, ...) {
+  if (
+    key.name %in%
+      keyring::key_list()$service &&
+      isTRUE(overwrite) |
+      !key.name %in% keyring::key_list()$service
+  ) {
     keyring::key_set(service = key.name, ...)
-    keyring::key_get(service = key.name)
   }
+  keyring::key_get(service = key.name)
 }
 
 
@@ -33,6 +38,8 @@ get_api_key <- function(key.name, ...) {
 #' \link[REDCapCAST]{read_redcap_tables}. Default is "both" to get labelled
 #' data.
 #' @param data_format Choose the data
+#' @param overwrite flag to overwrite wrong or old key while keeping the project
+#' name. Default is "FALSE".
 #' @param ... arguments passed on to \link[REDCapCAST]{read_redcap_tables}.
 #'
 #' @return data.frame or list depending on widen.data
@@ -42,12 +49,15 @@ get_api_key <- function(key.name, ...) {
 #' \dontrun{
 #' easy_redcap("My_new_project", fields = c("record_id", "age", "hypertension"))
 #' }
-easy_redcap <- function(project.name,
-                        uri,
-                        raw_or_label = "both",
-                        data_format = c("wide", "list", "redcap", "long"),
-                        widen.data = NULL,
-                        ...) {
+easy_redcap <- function(
+  project.name,
+  uri,
+  raw_or_label = "both",
+  data_format = c("wide", "list", "redcap", "long"),
+  widen.data = NULL,
+  overwrite = FALSE,
+  ...
+) {
   data_format <- match.arg(data_format)
 
   # Interpretation of "widen.data" is kept and will override "data_format"
@@ -64,7 +74,8 @@ easy_redcap <- function(project.name,
 
   key <- get_api_key(
     key.name = paste0(project.name, "_REDCAP_API"),
-    prompt = "Provide REDCap API key:"
+    prompt = "Provide REDCap API key:",
+    overwrite = overwrite
   )
 
   redcap_data <- read_redcap_tables(
@@ -92,5 +103,3 @@ easy_redcap <- function(project.name,
 
   out
 }
-
-
