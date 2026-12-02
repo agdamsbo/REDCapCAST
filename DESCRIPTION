@@ -1,6 +1,6 @@
 Package: REDCapCAST
 Title: REDCap Metadata Casting and Castellated Data Handling
-Version: 26.10.1
+Version: 26.12.1
 Authors@R: c(
     person("Andreas Gammelgaard", "Damsbo", email = "andreas@gdamsbo.dk", 
     role = c("aut", "cre"),comment = c(ORCID = "0000-0002-7559-1154")), 
@@ -57,7 +57,8 @@ Imports:
     shiny,
     haven,
     openxlsx2,
-    readODS
+    readODS,
+    data.table
 Language: en-US
 VignetteBuilder: knitr
 Collate: 
@@ -82,4 +83,4 @@ Collate:
     'shiny_cast.R'
     'shiny_descr.R'
     'topological_sort.R'
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.2

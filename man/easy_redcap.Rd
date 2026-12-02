@@ -10,6 +10,7 @@ easy_redcap(
   raw_or_label = "both",
   data_format = c("wide", "list", "redcap", "long"),
   widen.data = NULL,
+  overwrite = FALSE,
   ...
 )
 }
@@ -27,6 +28,9 @@ data.}
 
 \item{widen.data}{argument to widen the exported data. [DEPRECATED], use
 `data_format`instead}
+
+\item{overwrite}{flag to overwrite wrong or old key while keeping the project
+name. Default is "FALSE".}
 
 \item{...}{arguments passed on to \link[REDCapCAST]{read_redcap_tables}.}
 }

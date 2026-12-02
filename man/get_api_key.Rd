@@ -4,10 +4,13 @@
 \alias{get_api_key}
 \title{Retrieve project API key if stored, if not, set and retrieve}
 \usage{
-get_api_key(key.name, ...)
+get_api_key(key.name, overwrite = FALSE, ...)
 }
 \arguments{
 \item{key.name}{character vector of key name}
+
+\item{overwrite}{flag to overwrite wrong or old key while keeping the project
+name. Default is "FALSE".}
 
 \item{...}{passed to \link[keyring]{key_set}}
 }

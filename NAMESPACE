@@ -77,6 +77,7 @@ importFrom(REDCapR,
   redcap_metadata_read,
   redcap_read
 )
+importFrom(data.table,fread)
 importFrom(forcats,
   as_factor,
   fct_drop
@@ -92,7 +93,6 @@ importFrom(purrr,reduce)
 importFrom(readODS,read_ods)
 importFrom(readr,
   parse_time,
-  read_csv,
   read_rds
 )
 importFrom(tidyr,pivot_wider)
