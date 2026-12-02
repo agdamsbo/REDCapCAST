@@ -40,8 +40,10 @@ server <- function(input, output, session) {
 
   ds <- shiny::reactive({
     out <- df()
-    if (v$file.ext %in% c("xls", "xlsx", "ods")) {
+    if (v$file.ext %in% c("xls", "xlsx", "ods", "csv")) {
+      browser()
       if (input$row_labels == "yes") {
+
         labels <- unlist(out[1, ])
         out <- purrr::map2(out[-1, ], labels, \(col, l) {
           # browser()
