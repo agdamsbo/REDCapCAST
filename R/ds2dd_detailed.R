@@ -294,6 +294,8 @@ ds2dd_detailed <- function(data,
       record_id = seq_len(nrow(data)),
       data
     )
+
+    attr(x = data$record_id, which = "label") <- "Record ID"
   }
 
   ## ---------------------------------------
