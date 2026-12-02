@@ -7,6 +7,7 @@ library(readr)
 library(dplyr)
 library(gt)
 library(devtools)
+library(data.table)
 
 # if (!requireNamespace("REDCapCAST")) {
 #   install.packages("REDCapCAST")
@@ -22,7 +23,9 @@ server <- function(input, output, session) {
   v <- shiny::reactiveValues(
     file = NULL,
     field.labels = NULL,
-    file.ext = NULL
+    file.ext = NULL,
+    df = NULL,
+    ds = NULL
   )
 
   df <- shiny::reactive({
@@ -38,37 +41,32 @@ server <- function(input, output, session) {
     v$file.ext <- tolower(tools::file_ext(x = input$ds$datapath))
   })
 
-  ds <- shiny::reactive({
+  shiny::observe({
     out <- df()
-    if (v$file.ext %in% c("xls", "xlsx", "ods", "csv")) {
-      browser()
-      if (input$row_labels == "yes") {
 
-        labels <- unlist(out[1, ])
+    if (v$file.ext %in% c("xls", "xlsx", "ods", "csv")) {
+      if (input$row_labels == "yes") {
+        # See note below. Applying labels does not work as intended. This is
+        # saved by the next line, while the purrr::map2 is the intended
+        # implementation.
+        v$field.labels <- unlist(out[1, ])
+        labels <- unname(unlist(out[1, ]))
         out <- purrr::map2(out[-1, ], labels, \(col, l) {
-          # browser()
-          attr(x = col, which = "label") <- l
-          col
-          # ?set_attr(data = col, attr = l, , overwrite = TRUE)
+          set_attr(data = col,label = l, attr = "label",overwrite = TRUE)
+          # attr(x = col, which = "label") <- l
+          # col
         }) |>
           dplyr::bind_cols()
       }
       out <- header.row(out)
     }
 
-    # Universal approach to preserve column labels for field labels
-    v$field.labels <- out |>
-      sapply(function(x) {
-        get_attr(x, attr = "label")
-      }) |>
-      unlist()
-
     out <- out |>
       ## Parses data with readr functions
       parse_data() |>
       as_logical()
-      ## Converts logical to factor, preserving attributes with own function
-      # dplyr::mutate(dplyr::across(dplyr::where(is.logical), as_factor))
+    ## Converts logical to factor, preserving attributes with own function
+    # dplyr::mutate(dplyr::across(dplyr::where(is.logical), as_factor))
 
     if (!is.null(input$factor_vars)) {
       out <- out |>
@@ -88,32 +86,9 @@ server <- function(input, output, session) {
           )
         })()
     }
-    out
+    v$ds <- out
   })
 
-  dat <- shiny::reactive({
-    out <- ds()
-    #
-    # if (!is.null(input$factor_vars)) {
-    #   out <- out |>
-    #     dplyr::mutate(
-    #       dplyr::across(
-    #         dplyr::all_of(input$factor_vars),
-    #         as_factor
-    #       )
-    #     )
-    # }
-    #
-    # if (input$factorize == "yes") {
-    #   out <- out |>
-    #     (\(.x) {
-    #       suppressWarnings(
-    #         numchar2fct(.x)
-    #       )
-    #     })()
-    # }
-    out
-  })
 
   shiny::eventReactive(input$load_data, {
     v$file <- "loaded"
@@ -129,11 +104,24 @@ server <- function(input, output, session) {
   dd <- shiny::reactive({
     shiny::req(input$ds)
     shiny::req(input$row_labels)
-    # v$file <- "loaded"
+    ## Label handling it not as elegant as I wanted, but it works now.
+    ## Just setting labels as above, will only apply the label for the first
+    ## column. Why this is is beyond me. Future me will have a second look.
     ds2dd_detailed(
-      data = dat(),
+      data = v$ds,
       add.auto.id = input$add_id == "yes",
-      field.label = v$field.labels,convert.logicals = FALSE,
+      field.label = {
+        if (input$row_labels == "yes"){
+          out <- v$field.labels
+          if (input$add_id == "yes"){
+            out <- c("Record ID", out)
+          }
+          out
+        } else{
+          NULL
+        }
+      },
+      convert.logicals = FALSE,
       metadata = c(
         "field_name",
         "form_name",
@@ -161,24 +149,12 @@ server <- function(input, output, session) {
     shiny::req(input$ds)
     selectizeInput(
       inputId = "factor_vars",
-      selected = colnames(dat())[sapply(dat(), is.factor)],
+      selected = colnames(v$ds)[sapply(v$ds, is.factor)],
       label = "Covariables to format as categorical",
-      choices = colnames(dat()),
+      choices = colnames(v$ds),
       multiple = TRUE
     )
   })
-
-  ## Specify ID if necessary
-  # output$id_var <- shiny::renderUI({
-  #   shiny::req(input$ds)
-  #   selectizeInput(
-  #     inputId = "id_var",
-  #     selected = colnames(dat())[1],
-  #     label = "ID variable",
-  #     choices = colnames(dat())[-match(colnames(dat()),input$factor_vars)],
-  #     multiple = FALSE
-  #   )
-  # })
 
   output$data.tbl <- gt::render_gt(
     dd() |>
@@ -223,7 +199,7 @@ server <- function(input, output, session) {
       export_redcap_instrument(
         purrr::pluck(dd(), "meta"),
         file = file,
-        record.id = ifelse(input$add_id == "none", NA, names(dat())[1])
+        record.id = ifelse(input$add_id == "none", NA, names(v$ds)[1])
       )
     }
   )
@@ -281,7 +257,7 @@ server <- function(input, output, session) {
 
   shiny::outputOptions(output, "uploaded", suspendWhenHidden = FALSE)
 
-  output$data.load <- shiny::renderText(expr = nrow(dat()))
+  output$data.load <- shiny::renderText(expr = nrow(v$ds))
 
   # session$onSessionEnded(function() {
   #   # cat("Session Ended\n")
