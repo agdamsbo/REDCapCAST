@@ -2,6 +2,8 @@
 
 ## REDCapCAST 26.10.1
 
+CRAN release: 2026-10-29
+
 Main focus on Shiny App improvements from practical experience using the
 app in different workflows.
 
