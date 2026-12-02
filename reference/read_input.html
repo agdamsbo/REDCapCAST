@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">REDCapCAST</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">26.10.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">26.12.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,7 +35,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Flexible file import based on extension</h1>
-      <small class="dont-index">Source: <a href="https://github.com/agdamsbo/REDCapCAST/blob/v26.10.1/R/shiny_cast.R" class="external-link"><code>R/shiny_cast.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/agdamsbo/REDCapCAST/blob/main/R/shiny_cast.R" class="external-link"><code>R/shiny_cast.R</code></a></small>
       <div class="d-none name"><code>read_input.Rd</code></div>
     </div>
 
@@ -76,27 +76,36 @@
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">read_input</span><span class="op">(</span><span class="st">"https://raw.githubusercontent.com/agdamsbo/cognitive.index.lookup/main/data/sample.csv"</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Rows: </span><span style="color: #0000BB;">28</span> <span style="font-weight: bold;">Columns: </span><span style="color: #0000BB;">8</span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">Column specification</span> <span style="color: #00BBBB;">────────────────────────────────────────────────────────</span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Delimiter:</span> ","</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">dbl</span> (8): id, ab, age, imm, vis, ver, att, del</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Use `spec()` to retrieve the full column specification for this data.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Specify the column types or set `show_col_types = FALSE` to quiet this message.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 28 × 8</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       id    ab   age   imm   vis   ver   att   del</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>     1     1    74    38    35    30    29    35</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>     1     2    69    36    36    21    27    37</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span>     2     1    63    32    31    26    34    38</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span>     2     2    64    37    34    26    36    46</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>     3     1    69    39    33    31    47    29</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span>     3     2    70    40    36    31    46    25</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span>     4     1    79    44    37    20    37    36</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>     4     2    81    35    36    31    37    40</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>     5     1    77    35    26    17    20    36</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>     5     2    80    29    34    18    23    36</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 18 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    V1 V2  V3  V4  V5  V6  V7  V8</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  id ab age imm vis ver att del</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   1  1  74  38  35  30  29  35</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3   1  2  69  36  36  21  27  37</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4   2  1  63  32  31  26  34  38</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5   2  2  64  37  34  26  36  46</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6   3  1  69  39  33  31  47  29</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7   3  2  70  40  36  31  46  25</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8   4  1  79  44  37  20  37  36</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9   4  2  81  35  36  31  37  40</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10  5  1  77  35  26  17  20  36</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11  5  2  80  29  34  18  23  36</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12  6  1  67  47  38  29  52  40</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13  6  2  70  49  35  30  52  50</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14  7  1  69  37  36  21  28  38</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15  7  2  74  27  32  16  28  27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16  8  1  67  26  31  24  42  38</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17  8  2  63  25  33  21  42  38</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18  9  1  73  34  31  27  40  34</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19  9  2  70  35  31  32  36  42</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20 10  1  59  43  35  29  46  38</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21 10  2  63  49  37  36  39  39</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22 11  1  62  45  37  30  54  40</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23 11  2  66  41  39  41  42  37</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24 12  1  80  47  34  32  49  42</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25 12  2  76  45  28  27  41  46</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26 13  1  69  17  30  17  23  27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27 13  2  71   8  29  16  10  15</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28 14  1  71  42  37  26  33  41</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29 14  2  75  33  37  27  34  40</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

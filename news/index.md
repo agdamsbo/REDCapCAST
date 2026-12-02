@@ -1,5 +1,14 @@
 # Changelog
 
+## REDCapCAST 26.12.1
+
+This is a follow-up to the last update introducing a label row. This has
+now been further tested with real world data.
+
+- NEW: Also use first row as labels importing csv. The csv reader
+  function was changed from readr::read_csv to data.table::fread, which
+  is faster and a little more flexible.
+
 ## REDCapCAST 26.10.1
 
 CRAN release: 2026-10-29

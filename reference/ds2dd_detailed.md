@@ -176,7 +176,7 @@ iris |> ds2dd_detailed(add.auto.id = TRUE)
 #> # A tibble: 6 × 18
 #>   field_name  form_name section_header field_type field_label 
 #>   <chr>       <chr>     <lgl>          <chr>      <chr>       
-#> 1 record_id   data      NA             text       record_id   
+#> 1 record_id   data      NA             text       Record ID   
 #> 2 sepallength data      NA             text       Sepal.Length
 #> 3 sepalwidth  data      NA             text       Sepal.Width 
 #> 4 petallength data      NA             text       Petal.Length
@@ -202,7 +202,7 @@ iris |>
 #> # A tibble: 6 × 18
 #>   field_name  form_name section_header field_type field_label 
 #>   <chr>       <chr>     <lgl>          <chr>      <chr>       
-#> 1 record_id   b         NA             text       record_id   
+#> 1 record_id   b         NA             text       Record ID   
 #> 2 sepallength b         NA             text       Sepal.Length
 #> 3 sepalwidth  c         NA             text       Sepal.Width 
 #> 4 petallength c         NA             text       Petal.Length
@@ -239,7 +239,7 @@ mtcars |>
 #> # A tibble: 13 × 18
 #>    field_name form_name section_header field_type field_label
 #>    <chr>      <chr>     <lgl>          <chr>      <chr>      
-#>  1 record_id  data      NA             text       record_id  
+#>  1 record_id  data      NA             text       Record ID  
 #>  2 mpg        data      NA             text       mpg        
 #>  3 cyl        data      NA             radio      cyl        
 #>  4 disp       data      NA             text       disp       
@@ -289,7 +289,7 @@ data |> ds2dd_detailed(form.sep = "__")
 #> # A tibble: 6 × 18
 #>   field_name  form_name section_header field_type field_label
 #>   <chr>       <chr>     <lgl>          <chr>      <chr>      
-#> 1 record_id   a         NA             text       record_id  
+#> 1 record_id   a         NA             text       Record ID  
 #> 2 sepallength a         NA             text       sepallength
 #> 3 sepalwidth  b         NA             text       sepalwidth 
 #> 4 petallength b         NA             text       petallength

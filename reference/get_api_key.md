@@ -10,7 +10,7 @@ key is in storage already.
 ## Usage
 
 ``` r
-get_api_key(key.name, ...)
+get_api_key(key.name, overwrite = FALSE, ...)
 ```
 
 ## Arguments
@@ -18,6 +18,11 @@ get_api_key(key.name, ...)
 - key.name:
 
   character vector of key name
+
+- overwrite:
+
+  flag to overwrite wrong or old key while keeping the project name.
+  Default is "FALSE".
 
 - ...:
 
