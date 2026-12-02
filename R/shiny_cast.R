@@ -74,7 +74,9 @@ read_input <- function(file, consider.na = c("NA", '""', ""), sheet = 1, ...) {
           file = file,
           na.strings = consider.na,
           header = FALSE,
-          stringsAsFactors = FALSE
+          stringsAsFactors = FALSE,
+          data.table = FALSE,
+          keepLeadingZeros = TRUE
         )
       } else if (ext %in% c("xls", "xlsx")) {
         df <- read_xlsx(
