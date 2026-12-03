@@ -100,11 +100,9 @@ CRAN release: 2025-03-05
   baseline values can be carried forward as “last observation carried
   forward” using the
   [`tidyr::fill()`](https://tidyr.tidyverse.org/reference/fill.html)
-  function specifying variables to fill. Interesting discussion on
-  filling data [here on
-  Stackoverflow](https://stackoverflow.com/a/13810615).
-  `redcap_read_tables()` now has the option “none” for the `split_forms`
-  parameter to allow not splitting the data.
+  function specifying variables to fill. `redcap_read_tables()` now has
+  the option “none” for the `split_forms` parameter to allow not
+  splitting the data.
 
 - FIX:
   [`ds2dd_detailed()`](https://agdamsbo.github.io/REDCapCAST/reference/ds2dd_detailed.md):
