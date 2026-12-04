@@ -1,5 +1,9 @@
 # Changelog
 
+## REDCapCAST 26.12.2
+
+CRAN release: 2026-12-03
+
 ## REDCapCAST 26.12.1
 
 This is a follow-up to the last update introducing a label row. This has
